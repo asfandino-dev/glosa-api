@@ -2,9 +2,10 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
     database_url: str
-    gemini_model: str = "gemini-3.5-flash-lite"
+    gemini_api_key: str
     api_secret_key: str
+    gemini_model: str = "gemini-3.5-flash-lite"
 
-    model_config = SettingsConfigDict(env_file=".env")
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
 settings = Settings()
